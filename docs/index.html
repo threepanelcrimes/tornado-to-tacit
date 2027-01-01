@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f7f7f3">
+<title>From Tornado to Tacit · Interactive demo</title>
+<meta name="description" content="A four-step guide to opening a Starfish wallet, bringing in Tornado Cash ETH notes, reviewing fees and checking the deposit.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./guide.css">
+</head>
+<body id="top">
+<a class="skip" href="#guide">Skip to the migration steps</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="m7 8 5-5 5 5M7 16l5 5 5-5"/></symbol>
+  <symbol id="i-ethereum" viewBox="0 0 24 24"><g stroke="none" fill="currentColor"><path d="M12 1 5 12l7-3z" opacity=".65"/><path d="M12 1v8l7 3z"/><path d="M5 12l7 4V9z" opacity=".78"/><path d="m19 12-7 4V9z" fill="#13388d"/><path d="m5 13.4 7 9.6v-5.6z" opacity=".65"/><path d="m19 13.4-7 9.6v-5.6z"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2C9 4 6.5 5 4 5.5v6.3c0 4.4 3.7 8.4 8 10.2 4.3-1.8 8-5.8 8-10.2V5.5C17.5 5 15 4 12 2Z"/><path d="m8.6 11.9 2.4 2.4 4.6-4.6"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 10V8.5c0-1.1-.9-2-2-2H5a2 2 0 0 1-.4-4l12-1V6M3 4.5v13A2.5 2.5 0 0 0 5.5 20H18a2 2 0 0 0 2-2v-2" transform="translate(0 1)"/><path d="M21 11h-4.5a3 3 0 0 0 0 6H21z"/><circle cx="16.8" cy="14" r=".55" fill="currentColor"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4a2 2 0 0 1 2-2h7l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM14 2v6h5M9 12h6m-6 4h4"/></symbol>
+  <symbol id="i-arrows" viewBox="0 0 24 24"><path d="M3 7h17l-4-4m5 14H4l4 4m8-10 4-4m-12 6-4 4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m8 12 3 3 5-6"/></symbol>
+</svg>
+<header class="wrap top">
+  <a class="brand" href="#top" aria-label="Tacit migration guide home"><svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#0a0a0a"/><circle cx="16" cy="16" r="13" fill="none" stroke="#f4efe6" stroke-width="2.5"/><path d="M17.5 7L13 22.5Q13 25 18 24" fill="none" stroke="#f7931a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 11L21 11" stroke="#f7931a" stroke-width="2.4" stroke-linecap="round"/></svg><span>tacit</span></a>
+  <span class="divider"></span><span class="label">Migration demo</span>
+  <nav aria-label="Help">
+    <a href="#faq">FAQ</a>
+    <a href="#privacy">Privacy</a>
+    <a class="docs" target="_blank" rel="noopener noreferrer" href="https://github.com/threepanelcrimes/tornado-to-tacit">View code <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="layout">
+    <section class="intro" aria-labelledby="heading">
+      <p class="network"><svg class="icon ethereum" aria-hidden="true"><use href="#i-ethereum"/></svg> Ethereum · Demo only</p>
+      <h1 id="heading">From Tornado <br>to <em>Tacit</em></h1>
+      <p class="lead">Explore the move from Tornado Cash to Starfish, Tacit’s private wallet. This demo uses no wallet, notes or funds.</p>
+      <img class="art" src="./assets/whirlpool.webp" width="1774" height="887" alt="">
+    </section>
+    <section id="guide" aria-label="Migration steps">
+      <div class="guide-card">
+        <div class="toolrow">
+          <p class="status" role="status"><span id="position">Step 1 of 4</span>
+            <span class="meter" aria-hidden="true"><i class="lit"></i><i></i><i></i><i></i></span>
+          </p>
+          <button type="button" class="all" aria-pressed="false"><svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg><span>Show all</span></button>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <h2><button type="button" id="head1" class="head" aria-expanded="true" aria-controls="panel1">
+              <span class="disc"><svg class="icon wallet" aria-hidden="true"><use href="#i-wallet"/></svg></span>Set up your Tacit wallet <svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg>
+            </button></h2>
+            <div id="panel1" class="panel" aria-labelledby="head1">
+              <p>In Starfish, <b>Connect wallet</b> opens your wallet with your Ethereum account. The first time, two matching signatures confirm you can reopen it. No separate signup is needed.</p>
+              <p>Use the same account when you return.</p>
+              <div class="actions">
+                <button type="button" class="primary next">See note options <svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></button>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <h2><button type="button" id="head2" class="head" aria-expanded="true" aria-controls="panel2">
+              <span class="disc"><svg class="icon note" aria-hidden="true"><use href="#i-note"/></svg></span>Find your Tornado notes <svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg>
+            </button></h2>
+            <div id="panel2" class="panel" aria-labelledby="head2">
+              <p>Choose how to add your notes on Starfish.</p>
+              <div class="methods" role="group" aria-label="How you have your notes">
+                <button type="button" aria-pressed="true" aria-controls="wallet">Wallet</button>
+                <button type="button" aria-pressed="false" aria-controls="text">Note text</button>
+                <button type="button" aria-pressed="false" aria-controls="backup">Backup</button>
+              </div>
+              <div class="paths" aria-live="polite">
+                <p id="wallet">Choose <b>Find with my wallet</b> using the account that created the notes. Review the scan prompts. If nothing appears, try the saved note or backup.</p>
+                <p id="text">Paste the full <b>tornado-eth-…</b> note into the note field in Starfish. You can add several notes. Anyone with the note can spend it.</p>
+                <p id="backup">Choose <b>Upload a backup</b> on Starfish. Select a text, JSON or CSV file containing your ETH notes. A wallet recovery phrase is never needed here.</p>
+              </div>
+              <p>Select the unspent notes you want to move.</p>
+              <div class="actions"><button type="button" class="primary next">See fee details <svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></button>
+
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <h2><button type="button" id="head3" class="head" aria-expanded="true" aria-controls="panel3">
+              <span class="disc"><svg class="icon arrows" aria-hidden="true"><use href="#i-arrows"/></svg></span>Review fees &amp; move ETH <svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg>
+            </button></h2>
+            <div id="panel3" class="panel" aria-labelledby="head3">
+              <p>Check the selected total, maximum withdrawal gas, relay and Starfish fees, and estimated ETH you’ll receive. These costs come out of the note.</p>
+              <p>Points are optional and link the move to your wallet on the points board. Review any timing options for multiple notes.</p>
+              <p>When ready, choose <b>Move … ETH to Starfish</b> in the app. Keep it open until every withdrawal finishes.</p>
+              <div class="actions"><button type="button" class="primary next">See what happens next <svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></button>
+
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <h2><button type="button" id="head4" class="head" aria-expanded="true" aria-controls="panel4">
+              <span class="disc"><svg class="icon check" aria-hidden="true"><use href="#i-check"/></svg></span>Confirm your balance <svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg>
+            </button></h2>
+            <div id="panel4" class="panel" aria-labelledby="head4">
+              <p>Starfish first receives the ETH in a deposit box your wallet controls. The relay then submits the deposit. A block usually includes it in about 20 minutes.</p>
+              <p>Check each note’s status and the ETH in your private balance. If the app closed, reopen it with the same account and let it scan before trying again.</p>
+              <div class="actions">
+                <a href="#privacy" class="primary">Privacy details</a><a class="help" href="#pending">Still pending? <svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg></a>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <aside class="notice"><svg class="icon shield" aria-hidden="true"><use href="#i-shield"/></svg><span><strong>Privacy</strong> · Your note can be spent by anyone who has it. Never share it. Ethereum shows deposit and withdrawal amounts and addresses.</span></aside>
+      </div>
+    </section>
+  </div>
+  <section class="faq" aria-labelledby="faq">
+    <h2 id="faq" tabindex="-1">Common questions</h2>
+    <div class="answers">
+      <details><summary>Do I need a new account? <svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p>Your Ethereum account opens your Starfish wallet. The second signature on first use checks that the same message will open the same wallet again. If Starfish warns you it can’t reopen the wallet reliably, stop before moving funds.</p>
+      </details>
+      <details><summary>Which notes can I move? <svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p>This guide covers unspent Tornado Cash ETH notes on Ethereum mainnet. Starfish checks the network, pool and status of each note. A spent note, a token on another network or a transaction hash won’t work.</p>
+        <p>A wallet search only finds compatible notes created with that account. For other notes, use your saved text or backup on Starfish.</p>
+      </details>
+      <details><summary>Do I need ETH for gas? <svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p>On the standard route, withdrawal gas and fees come out of the note. You can review the estimate before moving. If gas is too high and Starfish says the note is untouched, you can try later. Completing a deposit yourself can require wallet gas and makes your address public.</p>
+      </details>
+      <details><summary>Can I use my own Tornado interface? <svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p>In the Starfish Tornado form, sign in and choose <b>Withdraw from Tornado’s own site instead</b>. Copy your Starfish deposit address. In the interface you trust, verify the entire address before withdrawing ETH on Ethereum mainnet to it.</p>
+        <p>Review that interface’s fees. Keep Starfish open or return with the same account so the deposit can finish. Check the balance there.</p>
+      </details>
+      <details id="pending"><summary>What if I closed the tab or my deposit is pending? <svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p>Reopen the Tornado form with the same account. Let it check for deposits. If ETH is still in your box, review the status and use <b>Move into Starfish</b> when offered. If a deposit is pending, wait for the next block. Avoid resubmitting a withdrawal that might already have gone through.</p>
+        <p>For a deposit still missing after seven days, see the Starfish recovery guide before taking further action.</p>
+      </details>
+      <details open id="privacy"><summary>What stays public? <svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p>Ethereum records withdrawals and deposits, including amounts and addresses. Transfers close together in time may be linked. Opting into points connects the move to your wallet on the points board. A .wei gateway and network services may see connection information.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <span>Independent concept for Tacit Starfish</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+<script src="./guide.js"></script>
+</body>
+</html>

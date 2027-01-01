@@ -1,0 +1,47 @@
+/* The existing ?move=tornado link and the Tornado option in Deposit share this guide.
+   Keep the actual form, announcements, errors, wallet and signing code untouched. */
+.sf-migration { display: none; }
+.sf-privacy { display: none; margin: 0 0 10px; font-size: 13.5px; }
+#sf-card:has(#sfc-tornado:not([hidden])) .sf-privacy { display: block; }
+.sf-privacy summary { padding: 10px 2px; cursor: pointer; color: var(--kem); font-weight: 500; }
+.sf-privacy p { margin: 0 2px 10px; color: var(--mute); line-height: 1.5; }
+.sf-privacy a { color: var(--ink); }
+@supports selector(:has(*)) {
+  .lead:has(#sfc-tornado:not([hidden])) .hero-copy > :is(.tag, .root, .to) { display: none; }
+  .lead:has(#sfc-tornado:not([hidden])) .sf-migration { display: block; }
+  /* The deep link scrolls the card to the top. Keep its sign-in instructions in view. */
+  #sf-card:has(#sfc-tornado:not([hidden])) { scroll-margin-top: 190px; }
+  .sf-migration h2 { margin: 12px 0 26px; color: var(--mute); font: italic 400 clamp(32px, 3.15vw, 46px)/1.06 var(--serif); letter-spacing: -.02em; }
+  .sf-migration ol { padding: 0; margin: 0; max-width: 490px; list-style: none; }
+  .sf-migration li { display: grid; grid-template-columns: 32px 1fr; gap: 14px; align-items: start; padding: 16px 0; border-top: 1px solid var(--hair); }
+  .sf-migration li > span { display: grid; place-items: center; width: 32px; height: 32px; background: var(--card); color: var(--mute); border-radius: 50%; font: 400 14px/1 var(--mono); }
+  .sf-migration h3 { margin: 0; font: 600 16px/1.4 var(--sans); letter-spacing: -.015em; }
+  .sf-migration p { margin: 5px 0 0; font: 400 14px/1.52 var(--sans); color: var(--mute); text-wrap: pretty; }
+  .sf-migration b { font-weight: 500; color: var(--ink); }
+  .sf-migration .sf-phone, .sf-migration .sf-back { display: none; }
+  /* An emphasis cue, never a receipt. Only use public UI state. */
+  .lead:has(#sfc-bal[hidden]) .sf-migration li:nth-child(1) > span,
+  .lead:has(#sfc-bal:not([hidden])):not(:has(#sfc-tornado :is(.sft-runs, ol, .sft-note input:checked:enabled))) .sf-migration li:nth-child(2) > span,
+  .lead:has(#sfc-bal:not([hidden])):has(#sfc-tornado .sft-note input:checked:enabled):not(:has(#sfc-tornado :is(.sft-runs, ol))) .sf-migration li:nth-child(3) > span,
+  .lead:has(#sfc-tornado :is(.sft-runs, ol)):has(#sfc-bal:not([hidden])) .sf-migration li:nth-child(4) > span { background: var(--kem); color: var(--field); }
+  @media (min-width: 820px) {
+    .lead:has(#sfc-tornado:not([hidden])) .hero { padding-top: 0; }
+    .lead:has(#sfc-tornado:not([hidden])) .hero-art { position: absolute; top: 0; right: 0; margin: 0; pointer-events: none; }
+    .lead:has(#sfc-tornado:not([hidden])) #sf-hero { width: clamp(78px, 10vw, 135px); }
+    .lead:has(#sfc-tornado:not([hidden])) .name { padding-right: clamp(80px, 10.5vw, 145px); }
+    .lead:has(#sfc-tornado:not([hidden])) .mark { font-size: clamp(62px, 7.2vw, 98px); }
+  }
+  @media (max-width: 819px) {
+    #sf-card:has(#sfc-tornado:not([hidden])) { scroll-margin-top: 400px; }
+    .lead:has(#sfc-tornado:not([hidden])) .sf-migration { display: contents; }
+    .sf-migration h2 { grid-area: 2 / 1; margin: 4px 0 0; font-size: clamp(24px, 6.5vw, 34px); }
+    .lead:has(#sfc-tornado:not([hidden])) > .sfc { grid-area: 4 / 1 / 5 / 3; }
+    .sf-migration ol { grid-area: 5 / 1 / 6 / 3; width: 100%; margin: 18px auto 0; max-width: 480px; }
+    .sf-migration .sf-phone { grid-area: 3 / 1 / 4 / 3; display: block; margin: 16px auto 0; width: 100%; max-width: 480px; }
+    .lead:has(#sfc-bal:not([hidden])) .sf-migration .sf-new,
+    .lead:has(#sfc-bal[hidden]) .sf-migration .sf-ready { display: none; }
+    .sf-migration .sf-phone a { white-space: nowrap; color: var(--ink); display: inline-block; padding: 4px 0; }
+    .sf-migration .sf-back { display: block; }
+    .sf-migration .sf-back a { display: inline-flex; min-height: 44px; align-items: center; color: var(--ink); }
+  }
+}

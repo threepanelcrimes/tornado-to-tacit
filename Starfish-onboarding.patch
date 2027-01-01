@@ -1,0 +1,101 @@
+diff --git a/dapp/starfish/index.html b/dapp/starfish/index.html
+--- a/dapp/starfish/index.html
++++ b/dapp/starfish/index.html
+@@ -463,6 +463,53 @@
+   .facts article, .facts article + article { padding: 20px 0 14px; border-left: 0; } .facts article + article { border-top: 1px solid var(--hair); }
+   footer { justify-content: flex-start; gap: 8px 20px; }
+ }
++/* The existing ?move=tornado link and the Tornado option in Deposit share this guide.
++   Keep the actual form, announcements, errors, wallet and signing code untouched. */
++.sf-migration { display: none; }
++.sf-privacy { display: none; margin: 0 0 10px; font-size: 13.5px; }
++#sf-card:has(#sfc-tornado:not([hidden])) .sf-privacy { display: block; }
++.sf-privacy summary { padding: 10px 2px; cursor: pointer; color: var(--kem); font-weight: 500; }
++.sf-privacy p { margin: 0 2px 10px; color: var(--mute); line-height: 1.5; }
++.sf-privacy a { color: var(--ink); }
++@supports selector(:has(*)) {
++  .lead:has(#sfc-tornado:not([hidden])) .hero-copy > :is(.tag, .root, .to) { display: none; }
++  .lead:has(#sfc-tornado:not([hidden])) .sf-migration { display: block; }
++  /* The deep link scrolls the card to the top. Keep its sign-in instructions in view. */
++  #sf-card:has(#sfc-tornado:not([hidden])) { scroll-margin-top: 190px; }
++  .sf-migration h2 { margin: 12px 0 26px; color: var(--mute); font: italic 400 clamp(32px, 3.15vw, 46px)/1.06 var(--serif); letter-spacing: -.02em; }
++  .sf-migration ol { padding: 0; margin: 0; max-width: 490px; list-style: none; }
++  .sf-migration li { display: grid; grid-template-columns: 32px 1fr; gap: 14px; align-items: start; padding: 16px 0; border-top: 1px solid var(--hair); }
++  .sf-migration li > span { display: grid; place-items: center; width: 32px; height: 32px; background: var(--card); color: var(--mute); border-radius: 50%; font: 400 14px/1 var(--mono); }
++  .sf-migration h3 { margin: 0; font: 600 16px/1.4 var(--sans); letter-spacing: -.015em; }
++  .sf-migration p { margin: 5px 0 0; font: 400 14px/1.52 var(--sans); color: var(--mute); text-wrap: pretty; }
++  .sf-migration b { font-weight: 500; color: var(--ink); }
++  .sf-migration .sf-phone, .sf-migration .sf-back { display: none; }
++  /* An emphasis cue, never a receipt. Only use public UI state. */
++  .lead:has(#sfc-bal[hidden]) .sf-migration li:nth-child(1) > span,
++  .lead:has(#sfc-bal:not([hidden])):not(:has(#sfc-tornado :is(.sft-runs, ol, .sft-note input:checked:enabled))) .sf-migration li:nth-child(2) > span,
++  .lead:has(#sfc-bal:not([hidden])):has(#sfc-tornado .sft-note input:checked:enabled):not(:has(#sfc-tornado :is(.sft-runs, ol))) .sf-migration li:nth-child(3) > span,
++  .lead:has(#sfc-tornado :is(.sft-runs, ol)):has(#sfc-bal:not([hidden])) .sf-migration li:nth-child(4) > span { background: var(--kem); color: var(--field); }
++  @media (min-width: 820px) {
++    .lead:has(#sfc-tornado:not([hidden])) .hero { padding-top: 0; }
++    .lead:has(#sfc-tornado:not([hidden])) .hero-art { position: absolute; top: 0; right: 0; margin: 0; pointer-events: none; }
++    .lead:has(#sfc-tornado:not([hidden])) #sf-hero { width: clamp(78px, 10vw, 135px); }
++    .lead:has(#sfc-tornado:not([hidden])) .name { padding-right: clamp(80px, 10.5vw, 145px); }
++    .lead:has(#sfc-tornado:not([hidden])) .mark { font-size: clamp(62px, 7.2vw, 98px); }
++  }
++  @media (max-width: 819px) {
++    #sf-card:has(#sfc-tornado:not([hidden])) { scroll-margin-top: 400px; }
++    .lead:has(#sfc-tornado:not([hidden])) .sf-migration { display: contents; }
++    .sf-migration h2 { grid-area: 2 / 1; margin: 4px 0 0; font-size: clamp(24px, 6.5vw, 34px); }
++    .lead:has(#sfc-tornado:not([hidden])) > .sfc { grid-area: 4 / 1 / 5 / 3; }
++    .sf-migration ol { grid-area: 5 / 1 / 6 / 3; width: 100%; margin: 18px auto 0; max-width: 480px; }
++    .sf-migration .sf-phone { grid-area: 3 / 1 / 4 / 3; display: block; margin: 16px auto 0; width: 100%; max-width: 480px; }
++    .lead:has(#sfc-bal:not([hidden])) .sf-migration .sf-new,
++    .lead:has(#sfc-bal[hidden]) .sf-migration .sf-ready { display: none; }
++    .sf-migration .sf-phone a { white-space: nowrap; color: var(--ink); display: inline-block; padding: 4px 0; }
++    .sf-migration .sf-back { display: block; }
++    .sf-migration .sf-back a { display: inline-flex; min-height: 44px; align-items: center; color: var(--ink); }
++  }
++}
+ </style>
+ <link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+@@ -505,6 +552,29 @@
+     <div class="name"><h1 class="mark" aria-label="Tacit v2, Starfish">Starfish</h1><p class="signal" id="sf-avail" data-state="soon" title="Coming soon to Ethereum"><span class="blink" aria-hidden="true"></span><span class="say">soon</span></p></div>
+     <p class="tag"><span>Your money, private.</span> <span>And never idle.</span></p>
+     <p class="root">Deposit ETH, TAC, DAI or wstETH. Send privately, withdraw to any address, and earn from every spend on the chain.</p>
++    <div class="sf-migration">
++      <h2>From Tornado to Tacit</h2>
++      <p class="sf-phone"><span class="sf-new">Choose <b>Connect wallet</b>. On first use, sign the same Starfish message twice. No separate signup.</span><span class="sf-ready">Your Starfish wallet is open. Use unspent ETH notes from Ethereum mainnet.</span> <a href="#sf-migration-steps">All four steps ↓</a></p>
++      <ol id="sf-migration-steps" aria-label="Move Tornado Cash ETH to Starfish">
++        <li><span aria-hidden="true">1</span><div>
++          <h3>Open your Starfish wallet</h3>
++          <p>Choose <b>Connect wallet</b>. On first use, sign the same Starfish message twice. Use the same Ethereum account when you return. No separate signup is needed.</p>
++        </div></li>
++        <li><span aria-hidden="true">2</span><div>
++          <h3>Find your Tornado Cash notes</h3>
++          <p>Try <b>Find with my wallet</b> on the original account, paste a note or choose <b>Upload a backup</b>. Select unspent ETH notes from Ethereum mainnet. Never share a note.</p>
++        </div></li>
++        <li><span aria-hidden="true">3</span><div>
++          <h3>Review fees and move ETH</h3>
++          <p>Check the ETH you’ll receive after gas and fees. Opting into points links the move to your wallet on the points board. Choose <b>Move … ETH to Starfish</b> and keep the tab open until withdrawals finish.</p>
++        </div></li>
++        <li><span aria-hidden="true">4</span><div>
++          <h3>Confirm your private balance</h3>
++          <p>The relay moves ETH from your deposit box to Starfish. Check your balance in about 20 minutes. If interrupted, reopen this form and check the status before retrying.</p>
++          <p class="sf-back"><a href="#sf-card">Back to the form ↑</a></p>
++        </div></li>
++      </ol>
++    </div>
+     <a class="to" href="#how-h">How it works <span aria-hidden="true">&rarr;</span></a>
+   </div>
+   <div class="hero-art"><canvas id="sf-hero" class="gl" aria-hidden="true"></canvas></div>
+@@ -537,6 +607,13 @@
+     <p class="sfc-inbox" id="sfc-inbox" hidden></p>
+     <div class="sfc-box" id="sfc-box" hidden><code id="sfc-box-addr"></code><div><span id="sfc-box-has"></span><button type="button" id="sfc-box-copy">Copy</button></div><button type="button" id="sfc-box-find" hidden>Sent coins to an earlier address?</button><div class="sfc-box-note"><button type="button" id="sfc-box-self" hidden>Complete with my wallet instead</button></div></div>
+     <div id="sfc-move" hidden></div>
++    <details class="sf-privacy">
++      <summary>What stays private?</summary>
++      <p>Your note stays on this device. Anyone with the full note can spend it. Never send it to support.</p>
++      <p>Ethereum shows withdrawal and deposit amounts and addresses. Timing can link transfers. Starfish keeps your balance private inside the pool.</p>
++      <p>Opting into points links this move to your wallet on the points board. Completing a deposit with your own wallet makes that address public.</p>
++      <p>The site gateway and network services can see connection data. <a href="/starfish/docs/privacy/" target="_blank" rel="noopener noreferrer">Read the privacy guide ↗</a></p>
++    </details>
+     <div id="sfc-tornado" hidden></div>
+     <div class="sfc-line" id="sfc-line" data-rows="4" aria-live="polite"><dl class="sfc-r"><div><dt>Earned since launch</dt><dd>from pool fees</dd></div><div><dt>Points on top</dt><dd>in TAC</dd></div><div><dt>Fee</dt><dd>set by gas</dd></div><div><dt>Lands in</dt><dd>about 20 minutes</dd></div></dl></div>
+     <button class="sfc-go" id="sfc-go" type="submit">Connect wallet</button>
